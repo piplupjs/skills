@@ -13,6 +13,7 @@ npx skills add piplupjs/skills --skill react-project-structure
 npx skills add piplupjs/skills --skill tanstack-start-project-structure
 npx skills add piplupjs/skills --skill choose-ui-design
 npx skills add piplupjs/skills --skill claude-delegate-and-budget
+npx skills add piplupjs/skills --skill capture-agent-learnings
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -137,6 +138,26 @@ subagent gets, and what effort (thinking) level each piece runs at. Covers:
   frontmatter, `ultrathink`, `/model`, `/effort`)
 
 See `skills/claude-delegate-and-budget/SKILL.md` for the index and `skills/claude-delegate-and-budget/rules/` for one file per rule.
+
+### `capture-agent-learnings`
+
+Captures the best practices an agent identified, followed, or created during
+a task and writes each one as a rule in the project's `AGENTS.md`, under the
+section it belongs to. Covers:
+
+- what qualifies: durable beyond the task, not already enforced by a tool or
+  an existing rule, and grounded in the session (a correction, a failed
+  attempt, a convention found, a decision made)
+- where it goes: the source-of-truth file behind any pointer files, the
+  nearest `AGENTS.md` in a monorepo, the existing section that fits, and an
+  updated rule instead of a duplicate
+- how it is worded: one imperative, specific bullet with its reason, in the
+  style of the rules around it
+- reporting every rule added, and asking before overturning an existing one
+- a one-line "Capture learnings" rule to paste into `AGENTS.md` so every
+  agent does this unprompted
+
+See `skills/capture-agent-learnings/SKILL.md` for the index and `skills/capture-agent-learnings/rules/` for one file per rule.
 
 ## License
 
