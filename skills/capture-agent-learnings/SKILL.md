@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Capture Agent Learnings
@@ -24,13 +24,14 @@ A project's AGENTS.md is the one memory every agent and teammate shares. When a 
 3. **Place**: find the source-of-truth file and the section that fits; search for an existing rule first (`place-*`).
 4. **Write**: one imperative bullet with its reason, in the file's own style (`write-*`).
 5. **Report**: name each rule and its section in the final summary; ask first when it contradicts an existing rule (`report-*`).
+6. **Anchor**: if the instruction file has no capture-learnings rule, offer once to add the line below (`report-offer-anchor-rule`).
 
-## Setup
+## Anchor
 
-To make every agent do this unprompted, add this line to the project's AGENTS.md:
+A skill runs only when its description triggers; a line in AGENTS.md is loaded in every session. If the project's instruction file has no capture-learnings rule, ask the user once whether to add this line, and add it only on a yes:
 
 ```markdown
-- **Capture learnings**: add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
+- **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
 ```
 
 ## What Qualifies
@@ -101,6 +102,7 @@ Session: the user says "we never edit an applied migration, add a new one".
 
 - `report-what-was-added`: One line per rule in the final summary, with its section
 - `report-ask-before-contradicting`: Ask before overturning a rule or codifying an unconfirmed preference
+- `report-offer-anchor-rule`: Offer once to add the standing "Capture learnings" line; add it only on a yes
 
 ## How to Use
 

@@ -23,4 +23,4 @@ The section ID (in parentheses) is the filename prefix used to group rules.
 ## 4. Report (report)
 
 **Impact:** MEDIUM  
-**Description:** How the change is surfaced: the user sees every rule that was added, and is asked before a rule overturns an existing one.
+**Description:** How the change is surfaced: the user sees every rule that was added, and is asked before a rule overturns an existing one or before the skill's own standing rule is added.

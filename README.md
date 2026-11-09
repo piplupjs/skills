@@ -154,8 +154,17 @@ section it belongs to. Covers:
 - how it is worded: one imperative, specific bullet with its reason, in the
   style of the rules around it
 - reporting every rule added, and asking before overturning an existing one
-- a one-line "Capture learnings" rule to paste into `AGENTS.md` so every
-  agent does this unprompted
+- anchoring the habit: the skill offers once to add a "Capture learnings"
+  line to `AGENTS.md`, and adds it only on a yes
+
+`npx skills add` does not edit your project's instruction file, and a skill
+runs only when its description triggers. To make every session capture
+learnings without waiting for the skill's offer, add this line to your
+`AGENTS.md` after installing:
+
+```markdown
+- **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
+```
 
 See `skills/capture-agent-learnings/SKILL.md` for the index and `skills/capture-agent-learnings/rules/` for one file per rule.
 
