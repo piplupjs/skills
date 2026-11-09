@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Write React Code
@@ -43,6 +43,14 @@ Structure rules for React components and hooks, prioritized by impact. Not for V
 ### 3. Rendering (MEDIUM)
 
 - `rendering-markup-as-data`: Represent repeated same-shape markup as data and render it with `map`
+
+## Anchor
+
+A skill loads only when its description triggers; AGENTS.md loads in every session. After applying this skill, if the project's instruction file (AGENTS.md; if there is none, CLAUDE.md or the equivalent) does not mention `write-react-code`, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **React code**: use the `write-react-code` skill whenever writing or editing a React component or hook.
+```
 
 ## How to Use
 

@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # React Project Structure
@@ -60,6 +60,14 @@ Where code lives in a React app, whatever the framework. The framework decides t
 
 - `ownership-view-vs-form`: Views compose layout and pick forms; forms own fields, validation, submit
 - `ownership-details-context`: `details/` loads the record once and shares it by context; tabs never refetch
+
+## Anchor
+
+A skill loads only when its description triggers; AGENTS.md loads in every session. After applying this skill, if the project's instruction file (AGENTS.md; if there is none, CLAUDE.md or the equivalent) does not mention `react-project-structure`, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **Project structure**: use the `react-project-structure` skill before creating, moving, or naming a file or folder in the React app.
+```
 
 ## How to Use
 

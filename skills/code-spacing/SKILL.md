@@ -9,7 +9,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Code Spacing
@@ -56,6 +56,14 @@ metadata:
 ### 4. Horizontal Spacing (LOW)
 
 - `horizontal-spacing`: One space after commas and around operators; no trailing whitespace; never mix indents
+
+## Anchor
+
+A skill loads only when its description triggers; AGENTS.md loads in every session. After applying this skill, if the project's instruction file (AGENTS.md; if there is none, CLAUDE.md or the equivalent) does not mention `code-spacing`, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **Code spacing**: use the `code-spacing` skill whenever writing, refactoring, or reviewing code.
+```
 
 ## How to Use
 

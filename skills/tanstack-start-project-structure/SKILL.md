@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # TanStack Start Project Structure
@@ -52,6 +52,14 @@ The TanStack Start layer on top of `react-project-structure`: routes, loaders, a
 - `app-start`: `src/start.ts` holds `createStart` and global middleware
 - `app-config-split`: `config/client.ts` and `config/server.ts` are the public config API; shared helpers stay internal
 - `app-route-tree-generated`: Regenerate `routeTree.gen.ts`; never edit it
+
+## Anchor
+
+A skill loads only when its description triggers; AGENTS.md loads in every session. After applying this skill, if the project's instruction file (AGENTS.md; if there is none, CLAUDE.md or the equivalent) does not mention `tanstack-start-project-structure`, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **Routes**: use the `tanstack-start-project-structure` skill before adding or changing a route, a loader, or the router and start wiring.
+```
 
 ## How to Use
 

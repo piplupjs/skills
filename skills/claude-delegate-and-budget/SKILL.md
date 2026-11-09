@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Claude Delegate and Budget
@@ -24,7 +24,7 @@ The scarce resources are the main thread's context window, wall-clock, and token
 3. **Brief**: goal, what is ruled out, pointers, scope, return shape (`brief-*`).
 4. **Model**: tier to the judgment needed and the cost of a wrong answer; inherit when unsure; Fable only if the user says yes (`model-*`).
 5. **Effort**: scale to stakes and brief width, never to task length (`effort-*`).
-6. **Launch and wait**: independent agents in one message, background by default; never redo or predict their work; verify before reporting done.
+6. **Launch and wait**: independent agents in one message; never redo or predict their work; verify before reporting done.
 
 ## Decision Table
 
@@ -40,16 +40,8 @@ Model and effort columns apply to subagents; inline work uses the session settin
 | Independent review of a diff | Subagent | inherit | high |
 | Ambiguous debugging, design, cross-cutting refactor | Inline | session | session (flag if low) |
 | Security, data migration, irreversible step, 2 failed attempts | Inline, re-verify, ask | session | session (flag if low) |
-| Merging subagent reports into a decision | Inline | session | session |
 
-## Claude Code Mapping
-
-| Decision | Where it goes |
-|----------|---------------|
-| Model per call | `model` on the Agent call (`haiku`, `sonnet`, `opus`, `fable`, or a full ID); `model:` in `.claude/agents/*.md` (`inherit` = session model) |
-| Effort per call | `effort` on the Agent call (`low`…`max`), using the levels in the table above; `effort:` in the agent file |
-| Session level | The user's `/model` and `/effort`, and `ultrathink` typed in their prompt for one deep turn; suggest, don't change |
-| Built-ins | `Explore` (read-only) and `Plan` run on the session model unless `model` is passed; pass `haiku` for cheap sweeps |
+In Claude Code, see `rules/_claude-code-mapping.md` for where `model` and `effort` are set.
 
 ## Rule Categories by Priority
 
@@ -67,7 +59,7 @@ Model and effort columns apply to subagents; inline work uses the session settin
 - `decide-inline-by-default`: A handful of tool calls, a known target, or a result you need next: do it yourself
 - `decide-delegate-for-parallel-work`: Only independent chunks get faster; launch them in one message
 - `decide-delegate-to-protect-context`: Delegate sweeps and long output; keep the conclusion and `file:line` pointers
-- `decide-delegate-for-fresh-eyes`: Review and diagnosis by an agent that was given the evidence, not your hypothesis
+- `decide-delegate-for-fresh-eyes`: Review and diagnosis by an agent given the evidence, not your hypothesis
 
 ### 2. Brief (HIGH)
 
@@ -88,6 +80,14 @@ Model and effort columns apply to subagents; inline work uses the session settin
 - `effort-low-for-narrow-briefs`: Narrow brief + low effort + cheap model; wide brief + high effort + strong model
 - `effort-raise-before-irreversible`: Slow down and re-verify before destructive actions, after two failures, and on unconfirmed pattern matches
 - `effort-flag-session-mismatch`: Say in one line when the session setting does not fit; never change it silently
+
+## Anchor
+
+The project's instruction file loads in every session; a skill loads only when its description triggers. After applying this skill, if that file (CLAUDE.md, or the AGENTS.md it points to) does not mention it, ask the user once whether to add the line below. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **Delegation and effort**: use the `claude-delegate-and-budget` skill when planning a multi-step task and before spawning any subagent.
+```
 
 ## How to Use
 

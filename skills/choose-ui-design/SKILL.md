@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Choose UI Design
@@ -73,6 +73,14 @@ Pick each layer of a UI from the source that does it best, after looking at how 
 
 - `fit-theme-tokens`: Rewrite every copied color, radius, and font to the project's tokens
 - `fit-motion-budget`: One signature effect per page, `prefers-reduced-motion` respected, none in dense UI
+
+## Anchor
+
+A skill loads only when its description triggers; AGENTS.md loads in every session. After applying this skill, if the project's instruction file (AGENTS.md; if there is none, CLAUDE.md or the equivalent) does not mention `choose-ui-design`, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **UI design**: use the `choose-ui-design` skill before building or redesigning a page, screen, or section whose look is not already specified.
+```
 
 ## How to Use
 

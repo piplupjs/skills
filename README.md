@@ -25,6 +25,26 @@ List everything in this repo first if you want to see what's available:
 npx skills add piplupjs/skills --list
 ```
 
+## Keep a skill from being skipped
+
+`npx skills add` does not edit your project's instruction file, and a skill
+runs only when its description triggers. A line in `AGENTS.md` is loaded in
+every session, so add the line for each skill you installed:
+
+```markdown
+- **Code spacing**: use the `code-spacing` skill whenever writing, refactoring, or reviewing code.
+- **Coding principles**: use the `coding-principles` skill whenever writing, reviewing, refactoring, or designing code.
+- **React code**: use the `write-react-code` skill whenever writing or editing a React component or hook.
+- **Project structure**: use the `react-project-structure` skill before creating, moving, or naming a file or folder in the React app.
+- **Routes**: use the `tanstack-start-project-structure` skill before adding or changing a route, a loader, or the router and start wiring.
+- **UI design**: use the `choose-ui-design` skill before building or redesigning a page, screen, or section whose look is not already specified.
+- **Delegation and effort**: use the `claude-delegate-and-budget` skill when planning a multi-step task and before spawning any subagent.
+- **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
+```
+
+If you skip this, each skill offers once to add its own line the first time
+it runs, and adds it only on a yes.
+
 ## Skills in this repo
 
 ### `code-spacing`
@@ -156,15 +176,6 @@ section it belongs to. Covers:
 - reporting every rule added, and asking before overturning an existing one
 - anchoring the habit: the skill offers once to add a "Capture learnings"
   line to `AGENTS.md`, and adds it only on a yes
-
-`npx skills add` does not edit your project's instruction file, and a skill
-runs only when its description triggers. To make every session capture
-learnings without waiting for the skill's offer, add this line to your
-`AGENTS.md` after installing:
-
-```markdown
-- **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
-```
 
 See `skills/capture-agent-learnings/SKILL.md` for the index and `skills/capture-agent-learnings/rules/` for one file per rule.
 

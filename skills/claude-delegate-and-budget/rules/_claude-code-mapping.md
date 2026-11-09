@@ -1,0 +1,10 @@
+# Claude Code Mapping
+
+Where each decision in this skill is expressed in Claude Code. This is a lookup table, not a rule; other harnesses have their own equivalents.
+
+| Decision | Where it goes |
+|----------|---------------|
+| Model per call | `model` on the Agent call (`haiku`, `sonnet`, `opus`, `fable`, or a full ID); `model:` in `.claude/agents/*.md` (`inherit` = session model) |
+| Effort per call | `effort` on the Agent call (`low`…`max`), using the levels in the decision table in `SKILL.md`; `effort:` in the agent file |
+| Session level | The user's `/model` and `/effort`, and `ultrathink` typed in their prompt for one deep turn; suggest, don't change |
+| Built-ins | `Explore` (read-only) and `Plan` run on the session model unless `model` is passed; pass `haiku` for cheap sweeps |

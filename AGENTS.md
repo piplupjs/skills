@@ -16,9 +16,10 @@ This repo is `npx skills`-compatible, published via `skills.sh` (`piplupjs/skill
 - Tables for scannability (declaration spacing, SOLID, heuristics)
 - Boundaries: explicit `Do NOT use for` in `when_to_use` + body
 - Keep focused: one domain per skill, <5000 chars body, imperative voice
+- Anchor: a `## Anchor` section before `How to Use` holds the one-line rule the skill offers to add to the installing project's instruction file (ask once, add only on a yes). `npx skills` has no install hook and no always-on field, so a line in AGENTS.md is the only way a skill is loaded in every session
 
 **Multi-file rules (Vercel `react-best-practices` layout):** a skill made of independent rules (e.g. `write-react-code`) keeps `SKILL.md` as the index (workflow, priority table, one-line quick reference, how to use) and puts each rule in `rules/<prefix>-<name>.md` with frontmatter (`title`, `impact`, `impactDescription`, `tags`) and Incorrect/Correct examples. `rules/_sections.md` defines sections, prefixes, and impact; `rules/_template.md` is the starting point for new rules. No compiled `AGENTS.md` inside the skill (no build step to keep it in sync).
 
 **Validation:** `name` matches folder, description under limit, YAML `---` delimiters correct, file is `SKILL.md`. Check with `skills-ref validate` if available.
 
-**README:** Install section must list `npx skills add piplupjs/skills --skill <name>` for each skill + `--list` hint.
+**README:** Install section must list `npx skills add piplupjs/skills --skill <name>` for each skill + `--list` hint. The "Keep a skill from being skipped" section must list each skill's anchor line, identical to the one in its `SKILL.md`.

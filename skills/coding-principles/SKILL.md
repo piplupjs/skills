@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Coding Principles
@@ -83,6 +83,14 @@ Principles conflict — DRY/SOLID push toward abstraction, YAGNI/KISS push back.
 **When principles conflict**, state it: *"This adds an interface for DIP, but there's one impl and no test mocking it — lean YAGNI, keep concrete until a second use appears."*
 
 Don't be dogmatic — a junior over-applies SOLID/DRY into indirection; a senior knows when three duplicated lines is the right call.
+
+## Anchor
+
+A skill loads only when its description triggers; AGENTS.md loads in every session. After applying this skill, if the project's instruction file (AGENTS.md; if there is none, CLAUDE.md or the equivalent) does not mention `coding-principles`, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+
+```markdown
+- **Coding principles**: use the `coding-principles` skill whenever writing, reviewing, refactoring, or designing code.
+```
 
 ## How to Use
 
