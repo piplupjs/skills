@@ -155,7 +155,8 @@ subagent gets, and what effort (thinking) level each piece runs at. Covers:
   before irreversible steps and after repeated failures, and a one-line
   flag when the session setting does not fit
 - a Claude Code mapping (`model` / `effort` on the Agent call, agent-file
-  frontmatter, `ultrathink`, `/model`, `/effort`)
+  frontmatter, `ultrathink`, `/model`, `/effort`), kept as a lookup table in
+  `rules/_claude-code-mapping.md`
 
 See `skills/claude-delegate-and-budget/SKILL.md` for the index and `skills/claude-delegate-and-budget/rules/` for one file per rule.
 

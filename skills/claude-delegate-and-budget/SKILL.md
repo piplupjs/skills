@@ -83,7 +83,7 @@ In Claude Code, see `rules/_claude-code-mapping.md` for where `model` and `effor
 
 ## Anchor
 
-The project's instruction file loads in every session; a skill loads only when its description triggers. After applying this skill, if that file (CLAUDE.md, or the AGENTS.md it points to) does not mention it, ask the user once whether to add the line below. Add it only on a yes; after a no, do not ask again this session.
+The project's instruction file loads in every session; a skill loads only when its description triggers. After applying this skill, if that file (CLAUDE.md, or the AGENTS.md it points to) does not mention it, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
 
 ```markdown
 - **Delegation and effort**: use the `claude-delegate-and-budget` skill when planning a multi-step task and before spawning any subagent.
