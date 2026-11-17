@@ -14,6 +14,7 @@ npx skills add piplupjs/skills --skill tanstack-start-project-structure
 npx skills add piplupjs/skills --skill choose-ui-design
 npx skills add piplupjs/skills --skill claude-delegate-and-budget
 npx skills add piplupjs/skills --skill capture-agent-learnings
+npx skills add piplupjs/skills --skill write-shell-commands
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -40,6 +41,7 @@ every session, so add the line for each skill you installed:
 - **UI design**: use the `choose-ui-design` skill before building or redesigning a page, screen, or section whose look is not already specified.
 - **Delegation and effort**: use the `claude-delegate-and-budget` skill when planning a multi-step task and before spawning any subagent.
 - **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
+- **Shell commands**: use the `write-shell-commands` skill before the first terminal command of a session; never put file content or a script over 2,000 characters in a command (heredoc, `echo >`, `python -c`), write the file with the file tool and run it.
 ```
 
 If you skip this, each skill offers once to add its own line the first time
@@ -179,6 +181,32 @@ section it belongs to. Covers:
   line to `AGENTS.md`, and adds it only on a yes
 
 See `skills/capture-agent-learnings/SKILL.md` for the index and `skills/capture-agent-learnings/rules/` for one file per rule.
+
+### `write-shell-commands`
+
+Writes terminal commands for the shell that will actually run them, so a
+command succeeds on the first attempt instead of failing and being retried.
+The rules come from a scan of real agent transcripts on Windows, ranked by
+how often each failure occurred. Covers:
+
+- size: file content goes through the file tool, never a heredoc, `echo >`,
+  or `sed -i`; a script over 2,000 characters is written to a file and run
+  (long commands are cut off on Windows and fail with a misleading quote
+  error)
+- detecting the OS, the shell, and which tool runs which shell before the
+  first command; one syntax per command; commands shown to the user written
+  for the user's shell
+- Git Bash on Windows: quoted forward-slash paths, `/tmp` versus native
+  programs, backslashes in `node -e` / `python -c`, and UTF-8 for Python
+- PowerShell: no Unix commands or POSIX operators, double quotes in
+  arguments to native programs (5.1), and exit codes that do not mean
+  failure
+- recovering: classify the failure from its error text, change the form,
+  and never resend the form that failed
+- a Unix-to-PowerShell lookup table, kept in
+  `rules/_powershell-equivalents.md`
+
+See `skills/write-shell-commands/SKILL.md` for the index and `skills/write-shell-commands/rules/` for one file per rule.
 
 ## License
 
