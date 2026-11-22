@@ -21,6 +21,7 @@ Before the next command, name the cause in one line:
 | `No such file or directory` with a path missing its separators, or a path the shell just wrote | Path | `"C:/..."` (`gitbash-quote-forward-slash-paths`) |
 | `'charmap' codec can't encode` | Encoding | `PYTHONUTF8=1` (`gitbash-utf8-for-python`) |
 | Exit 1 with correct output | Not a failure | Nothing; read the output (`ps-exit-code-is-not-the-verdict`) |
+| No error: the command timed out, was moved to the background, or printed nothing | A hang, not a failure | Do not resend it with a longer timeout; read its last lines first (the `escape-stuck-tasks` skill, if installed) |
 | The harness refused the command (blocked, denied, outside the allowed folders) | Policy | Read the message and do what it says; do not rephrase the command to get past it |
 | Anything else | The work itself | Fix the work, not the command |
 

@@ -17,6 +17,7 @@ Once work is delegated:
 - **Never predict or fabricate its result.** If the user asks before it reports, say it is still running.
 - **Continue the same agent** (send it a follow-up) when the next question builds on what it already read; a new agent starts from zero. One-shot explorers cannot be continued, so give them the whole question up front.
 - **Isolate editing agents** (a worktree) when you will also be editing, so neither clobbers the other.
+- **Wait against a budget, not forever.** Note when you expect it back. Silent well past that, it is handled as a hang: look for progress, ask it for what it has, stop it, then go narrower (the `escape-stuck-tasks` skill, if installed).
 - **Verify before reporting done.** When an editing agent says it finished, read its diff and run the check yourself; its summary is a claim, and the user hears it from you.
 
 **Incorrect (delegated, then redone and pre-announced):**

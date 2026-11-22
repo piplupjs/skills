@@ -15,6 +15,7 @@ npx skills add piplupjs/skills --skill choose-ui-design
 npx skills add piplupjs/skills --skill claude-delegate-and-budget
 npx skills add piplupjs/skills --skill capture-agent-learnings
 npx skills add piplupjs/skills --skill write-shell-commands
+npx skills add piplupjs/skills --skill escape-stuck-tasks
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -42,6 +43,7 @@ every session, so add the line for each skill you installed:
 - **Delegation and effort**: use the `claude-delegate-and-budget` skill when planning a multi-step task and before spawning any subagent.
 - **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
 - **Shell commands**: use the `write-shell-commands` skill before the first terminal command of a session; never put file content or a script over 2,000 characters in a command (heredoc, `echo >`, `python -c`), write the file with the file tool and run it.
+- **Stuck tasks**: use the `escape-stuck-tasks` skill before running anything that may not return (a server, a watcher, a test suite, an install, a poll loop, a subagent); run the slow step alone with a deadline, and after two hangs of the same cause change the route instead of waiting again.
 ```
 
 If you skip this, each skill offers once to add its own line the first time
@@ -207,6 +209,41 @@ how often each failure occurred. Covers:
   `rules/_powershell-equivalents.md`
 
 See `skills/write-shell-commands/SKILL.md` for the index and `skills/write-shell-commands/rules/` for one file per rule.
+
+### `escape-stuck-tasks`
+
+Keeps an agent from waiting forever on a command, a tool call, or another
+agent, and gets it out of a hang without the user stepping in. An agent
+cannot interrupt its own tool call, so the rules act before a call starts
+and after it returns. They are ranked by a scan of real agent transcripts:
+of the commands a timeout cut off, nearly all were chains of several
+commands, half ran on the default limit, and about one poll loop in four
+had no bound. Covers:
+
+- bounding the call: naming its kind first (returns, long, never returns,
+  may prompt), the slow step alone in its call, servers and watchers in the
+  background with a readiness check that gives up, a deadline sized to the
+  work with a shorter one inside the command, every wait loop with a
+  counter, a failure state, and a printed verdict, and non-interactive
+  flags
+- telling slow from stuck: a budget stated before the wait, progress read
+  from output growth, CPU, and ports instead of the clock, and the waits
+  that are not the agent's to end (a permission prompt, a question to the
+  user, a lock someone else holds)
+- escaping: read the last lines before stopping anything, stop the whole
+  process tree and only what the session started, name the cause and change
+  the form instead of the timeout, close a route after two hangs of one
+  cause, and never kill a migration, rebase, publish, or apply mid-write
+- subagents and tool calls: a stop rule and "return what you have" in every
+  brief, a ladder for a subagent that goes silent, and reading the state
+  before resending an MCP or browser call that timed out
+- finishing: stopping every background task the session started, and
+  reporting a hung check as not verified instead of as passed
+- two lookup tables: non-interactive flags per tool
+  (`rules/_non-interactive-flags.md`) and where timeouts, background runs,
+  and stop tools live in Claude Code (`rules/_claude-code-mapping.md`)
+
+See `skills/escape-stuck-tasks/SKILL.md` for the index and `skills/escape-stuck-tasks/rules/` for one file per rule.
 
 ## License
 
