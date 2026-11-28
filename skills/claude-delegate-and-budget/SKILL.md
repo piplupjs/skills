@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Claude Delegate and Budget
@@ -24,17 +24,17 @@ The scarce resources are the main thread's context window, wall-clock, and token
 3. **Brief**: goal, what is ruled out, pointers, scope, return shape (`brief-*`).
 4. **Model**: tier to the judgment needed and the cost of a wrong answer; inherit when unsure; Fable only if the user says yes (`model-*`).
 5. **Effort**: scale to stakes and brief width, never to task length (`effort-*`).
-6. **Launch and wait**: independent agents in one message; never redo or predict their work; verify before reporting done.
+6. **Launch and wait**: independent agents in one message; verify before reporting done (`brief-launch-and-wait`).
 
 ## Decision Table
 
-Model and effort columns apply to subagents; inline work uses the session setting, which is the user's.
+Model and effort apply to subagents; inline work uses the user's session setting.
 
 | Work | Where | Model | Effort |
 |------|-------|-------|--------|
 | A handful of tool calls, target known; a quick check | Inline | session | session |
 | Sweep many files, return pointers | Read-only subagent | haiku / sonnet | low |
-| Long or noisy test run; return failure names | Subagent | haiku | low |
+| Long test run; routine commit, push, PR | Subagent | haiku | low |
 | Spelled-out edit across many files | Subagent | haiku / sonnet | low |
 | Bounded implementation with a clear spec | Subagent | sonnet | medium |
 | Independent review of a diff | Subagent | inherit | high |
@@ -69,9 +69,10 @@ In Claude Code, see `rules/_claude-code-mapping.md` for where `model` and `effor
 
 ### 3. Model (MEDIUM)
 
-- `model-tier-to-judgment`: Haiku for mechanical and verifiable, Sonnet for bounded coding, Opus for judgment; Fable only after asking the user, never on your own
+- `model-tier-to-judgment`: Haiku for mechanical and verifiable, Sonnet for bounded coding, Opus for judgment; Fable only after the user says yes
 - `model-inherit-when-unsure`: Session model by default; downgrade only for precise, verifiable, cheap-to-be-wrong work
 - `model-cost-per-completed-task`: Count retries and your re-checks; when a run fails: brief, then effort, then tier up to Opus
+- `model-haiku-for-routine-git`: Commit, push, PR in one Haiku low-effort call; stop on conflicts and hook failures
 - `model-cheap-fanout-strong-synthesis`: Cheap workers per slice with one return shape; you merge and decide
 
 ### 4. Effort (MEDIUM)
@@ -91,10 +92,4 @@ The project's instruction file loads in every session; a skill loads only when i
 
 ## How to Use
 
-Read individual rule files for the full rule and examples:
-
-```
-rules/decide-inline-by-default.md
-```
-
-Section metadata lives in `rules/_sections.md`; new rules start from `rules/_template.md`.
+Read `rules/<name>.md` for the full rule and examples. Section metadata lives in `rules/_sections.md`; new rules start from `rules/_template.md`.

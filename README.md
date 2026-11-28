@@ -155,6 +155,9 @@ subagent gets, and what effort (thinking) level each piece runs at. Covers:
 - Haiku for mechanical and verifiable work, Sonnet for bounded coding, Opus
   for judgment, Fable on request; cost judged per completed task; cheap
   fan-out with strong synthesis
+- routine git chores (commit, pull, push, open a PR) batched into one Haiku
+  call at low effort, stopping on conflicts, hook failures, or anything that
+  would need force
 - effort scaled to the cost of being wrong, low for narrow briefs, raised
   before irreversible steps and after repeated failures, and a one-line
   flag when the session setting does not fit
