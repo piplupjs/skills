@@ -15,6 +15,8 @@ The session's model and effort level belong to the user. Per-task tuning goes on
 - An architecture, debugging, or security session on `low`, or on Haiku: suggest `/effort high` or `/model opus`.
 - A session that is mostly planning: mention `opusplan` (Opus for planning, Sonnet for execution) where it is available.
 
+For a model switch partway through a task, when the work changes kind, see `model-switch-session-at-phase-change`.
+
 One mention is enough. If the user keeps the setting, that is their decision; keep tuning what you can per call.
 
 **Incorrect (silently working against the setting, or changing it):**

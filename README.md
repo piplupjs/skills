@@ -158,6 +158,10 @@ subagent gets, and what effort (thinking) level each piece runs at. Covers:
 - routine git chores (commit, pull, push, open a PR) batched into one Haiku
   call at low effort, stopping on conflicts, hook failures, or anything that
   would need force
+- switching the session model for inline work: a session cannot switch
+  itself, so at each phase change it asks the user to move down or up, or
+  routes the stretch to a subagent or a new session, weighing the cache
+  re-read a switch costs
 - effort scaled to the cost of being wrong, low for narrow briefs, raised
   before irreversible steps and after repeated failures, and a one-line
   flag when the session setting does not fit

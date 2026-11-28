@@ -10,25 +10,25 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Claude Delegate and Budget
 
-The scarce resources are the main thread's context window, wall-clock, and tokens. Keep judgment-heavy work in the main thread, push reading-heavy and independent work to subagents, give each piece the cheapest model and lowest effort that can finish it correctly, and judge cost per completed task. Not for picking models inside an app the user is building.
+The scarce resources are the main thread's context window, wall-clock, and tokens. Keep judgment-heavy work in the main thread, push reading-heavy and independent work to subagents, give each piece the cheapest model and lowest effort that can finish it correctly. Not for picking models inside an app the user is building.
 
 ## Workflow
 
-1. **Shape**: split the task into chunks; mark each as independent or dependent, reading-heavy or judgment-heavy, verifiable or not.
+1. **Shape**: split the task into chunks; mark each independent or dependent, reading-heavy or judgment-heavy, verifiable or not.
 2. **Decide**: inline by default; delegate only for parallel independent chunks, context protection, or fresh eyes (`decide-*`).
 3. **Brief**: goal, what is ruled out, pointers, scope, return shape (`brief-*`).
-4. **Model**: tier to the judgment needed and the cost of a wrong answer; inherit when unsure; Fable only if the user says yes (`model-*`).
+4. **Model**: tier to judgment and the cost of a wrong answer; inherit when unsure; Fable only if the user says yes; inline, the user switches at phase changes (`model-*`).
 5. **Effort**: scale to stakes and brief width, never to task length (`effort-*`).
 6. **Launch and wait**: independent agents in one message; verify before reporting done (`brief-launch-and-wait`).
 
 ## Decision Table
 
-Model and effort apply to subagents; inline work uses the user's session setting.
+Model and effort columns are for subagents.
 
 | Work | Where | Model | Effort |
 |------|-------|-------|--------|
@@ -64,22 +64,23 @@ In Claude Code, see `rules/_claude-code-mapping.md` for where `model` and `effor
 ### 2. Brief (HIGH)
 
 - `brief-like-a-peer`: Goal, what is ruled out, pointers not content, scope, conventions, done
-- `brief-ask-for-a-decision-shape`: Verdict first, capped length, pointers, what was not checked; relay what matters to the user
-- `brief-launch-and-wait`: Background by default; never redo, predict, or collide with delegated work; verify edits before reporting done
+- `brief-ask-for-a-decision-shape`: Verdict first, capped length, pointers, what was not checked; relay what matters
+- `brief-launch-and-wait`: Background by default; never redo, predict, or collide with delegated work; verify edits
 
 ### 3. Model (MEDIUM)
 
-- `model-tier-to-judgment`: Haiku for mechanical and verifiable, Sonnet for bounded coding, Opus for judgment; Fable only after the user says yes
+- `model-tier-to-judgment`: Haiku for mechanical and verifiable, Sonnet for bounded coding, Opus for judgment; Fable only on the user's yes
 - `model-inherit-when-unsure`: Session model by default; downgrade only for precise, verifiable, cheap-to-be-wrong work
 - `model-cost-per-completed-task`: Count retries and your re-checks; when a run fails: brief, then effort, then tier up to Opus
 - `model-haiku-for-routine-git`: Commit, push, PR in one Haiku low-effort call; stop on conflicts and hook failures
+- `model-switch-session-at-phase-change`: A session can't switch itself; ask the user at phase changes, or use a subagent or new session
 - `model-cheap-fanout-strong-synthesis`: Cheap workers per slice with one return shape; you merge and decide
 
 ### 4. Effort (MEDIUM)
 
 - `effort-scale-to-stakes`: Effort follows the cost of being wrong, not the size of the task
 - `effort-low-for-narrow-briefs`: Narrow brief + low effort + cheap model; wide brief + high effort + strong model
-- `effort-raise-before-irreversible`: Slow down and re-verify before destructive actions, after two failures, and on unconfirmed pattern matches
+- `effort-raise-before-irreversible`: Re-verify before destructive steps, after two failures, and on unconfirmed matches
 - `effort-flag-session-mismatch`: Say in one line when the session setting does not fit; never change it silently
 
 ## Anchor
