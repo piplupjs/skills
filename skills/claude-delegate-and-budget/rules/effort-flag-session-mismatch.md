@@ -13,7 +13,7 @@ The session's model and effort level belong to the user. Per-task tuning goes on
 
 - A whole session of mechanical work (bulk renames, formatting, fixture updates) running at `xhigh` or `max`, or on Fable: suggest `/effort medium` or `/model sonnet`.
 - An architecture, debugging, or security session on `low`, or on Haiku: suggest `/effort high` or `/model opus`.
-- A session that is mostly planning: mention `opusplan` (Opus for planning, Sonnet for execution) where it is available.
+- A session that is mostly planning: mention `opusplan` (Opus for planning, Sonnet for execution).
 
 For a model switch partway through a task, when the work changes kind, see `model-switch-session-at-phase-change`.
 

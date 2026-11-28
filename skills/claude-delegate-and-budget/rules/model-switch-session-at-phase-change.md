@@ -20,7 +20,7 @@ Inline work runs on the session model, and a session cannot change its own model
 | Long and mechanical, needs this context | Ask the user to switch down (`/model sonnet`, or the app's model menu) |
 | Long and self-contained | A new session on the cheaper model, briefed fresh; a session you started can be re-set without asking the user when the model is the same or cheaper |
 | Hard, on a cheap session model | Ask the user to switch up to Opus; Fable only as a question, never a nudge |
-| Plan, then execute, repeatedly | Mention `opusplan` (Opus in plan mode, Sonnet after) where it is available |
+| Plan, then execute, repeatedly | Mention `opusplan` (Opus in plan mode, Sonnet after) |
 
 3. **Count the cache**: prompt caches are per model, so the first turn after a switch re-reads the whole context at the uncached price. Suggest a switch down only when the stretch ahead is long, or right after `/compact` or `/clear`.
 4. **Ask at the boundary, then end the turn**: one line with the reason and the exact switch. It applies from the next turn, so stop there instead of doing the next phase on the old model.
