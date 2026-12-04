@@ -13,7 +13,7 @@ The agent starts from zero: it does not see your conversation, your earlier tool
 
 1. **Goal and definition of done**: what to produce and how you will know it is finished.
 2. **What is already ruled out**: hypotheses you discarded and why, so it does not redo them.
-3. **Pointers, not content**: file paths, commands, doc URLs, a log path. Do not retype files into the prompt.
+3. **Pointers, not content**: file paths, commands, doc URLs, a log path, and the memory or notes pages that record earlier decisions. Read those pages yourself before briefing. Do not retype files into the prompt.
 4. **Scope and boundaries**: which directory, what not to touch, whether it may edit, run, install, or commit.
 5. **Conventions**: the branch, the style skill to follow, the test command.
 6. **Return shape**: see `brief-ask-for-a-decision-shape`.

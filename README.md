@@ -151,7 +151,11 @@ subagent gets, and what effort (thinking) level each piece runs at. Covers:
   bulk reading out of the main context, or for an unanchored review
 - briefing a subagent like a peer (goal, what is ruled out, pointers, scope,
   return shape), launching in the background, and never redoing or
-  predicting delegated work
+  predicting delegated work; open questions come back to the main thread,
+  and results are relayed outcome first
+- after a run hits friction (a retry, a workaround, a blocked step), offering
+  to fix the cause in the environment; a task delegated for the third time
+  is offered as a saved agent or a scheduled job on the tier that passed
 - Haiku for mechanical and verifiable work, Sonnet for bounded coding, Opus
   for judgment, Fable on request; cost judged per completed task; cheap
   fan-out with strong synthesis

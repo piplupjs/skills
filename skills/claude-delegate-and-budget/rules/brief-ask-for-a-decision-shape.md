@@ -16,8 +16,9 @@ The agent's final message is all that comes back, and it lands in your context. 
 - **What was not checked** and how confident it is, so silence is never read as "all clear".
 - **For agents that edit**: files changed, how it verified (command and result), and what is left.
 - **For fan-out workers**: the same structure from every worker, so you can merge them by eye.
+- **Questions, not guesses**: a subagent cannot ask the user. Tell it to return open questions instead of picking an answer; you ask the user, in this conversation.
 
-The user never sees the agent's report, only your reply. Relay what matters in your own words; a verdict-shaped return makes that a sentence, not a paste.
+The user never sees the agent's report, only your reply. Relay it in your own words: the outcome first, then anything the user must decide, then detail only where it changes what they would do. A verdict-shaped return makes that a sentence, not a paste.
 
 **Incorrect (open-ended; returns a transcript):**
 
