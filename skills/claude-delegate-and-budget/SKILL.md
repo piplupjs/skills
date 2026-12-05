@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Claude Delegate and Budget
@@ -21,7 +21,7 @@ The scarce resources are the main thread's context window, wall-clock, and token
 
 1. **Shape**: split into chunks; mark each independent or not, reading- or judgment-heavy, verifiable or not.
 2. **Decide**: inline by default; delegate for parallel chunks, context protection, or fresh eyes (`decide-*`).
-3. **Brief**: goal, what is ruled out, pointers, scope, return shape (`brief-*`).
+3. **Brief**: goal, what is ruled out, findings, pointers, scope, return shape (`brief-*`).
 4. **Model**: tier to judgment and the cost of being wrong; inherit when unsure; Fable only on a yes; inline, the user switches (`model-*`).
 5. **Effort**: scale to stakes and brief width, never to task length (`effort-*`).
 6. **Launch and wait**: independent agents in one message; verify before reporting done (`brief-launch-and-wait`).
@@ -64,7 +64,7 @@ Claude Code settings: `rules/_claude-code-mapping.md`.
 
 ### 2. Brief (HIGH)
 
-- `brief-like-a-peer`: Goal, what is ruled out, pointers not content, scope, conventions, done
+- `brief-like-a-peer`: Goal, ruled out, findings so far, pointers (one snapshot for many files), scope, done
 - `brief-ask-for-a-decision-shape`: Verdict first, capped, pointers, gaps; open questions return to you
 - `brief-launch-and-wait`: Background by default; never redo, predict, or collide with delegated work; verify edits
 - `brief-fix-friction-at-the-cause`: After a retry or workaround, offer the environment fix
@@ -87,7 +87,7 @@ Claude Code settings: `rules/_claude-code-mapping.md`.
 
 ## Anchor
 
-The project's instruction file loads in every session; a skill loads only when its description triggers. After applying this skill, if that file (CLAUDE.md, or the AGENTS.md it points to) does not mention it, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
+The project's instruction file loads in every session; a skill loads only when its description triggers. If that file (CLAUDE.md, or the AGENTS.md it points to) does not mention this skill, ask the user once whether to add the line below under the section that fits. Add it only on a yes; after a no, do not ask again this session.
 
 ```markdown
 - **Delegation and effort**: use the `claude-delegate-and-budget` skill when planning a multi-step task and before spawning any subagent.

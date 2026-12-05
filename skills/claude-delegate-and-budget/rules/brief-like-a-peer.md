@@ -12,8 +12,8 @@ tags: brief, handoff, scope, context
 The agent starts from zero: it does not see your conversation, your earlier tool results, or what you have already ruled out. Everything it needs has to be in the brief, and everything you have settled has to be marked settled so it does not reopen it. Write it the way you would brief a capable colleague who just walked in:
 
 1. **Goal and definition of done**: what to produce and how you will know it is finished.
-2. **What is already ruled out**: hypotheses you discarded and why, so it does not redo them.
-3. **Pointers, not content**: file paths, commands, doc URLs, a log path, and the memory or notes pages that record earlier decisions. Read those pages yourself before briefing. Do not retype files into the prompt.
+2. **What you already know**: hypotheses you discarded and why, and every finding you reached (the cause you narrowed down, the file:line you found). A finding costs one line in the brief; withheld, it costs the agent several turns to rediscover.
+3. **Pointers, not content**: file paths, commands, doc URLs, a log path, and the memory or notes pages that record earlier decisions. Read those pages yourself before briefing. Do not retype files into the prompt. When the agent must read many small files in full (notes, rules, a skill's files), join them into one snapshot file with a `=== path ===` header before each and point to that, so it spends one read instead of dozens.
 4. **Scope and boundaries**: which directory, what not to touch, whether it may edit, run, install, or commit.
 5. **Conventions**: the branch, the style skill to follow, the test command.
 6. **Return shape**: see `brief-ask-for-a-decision-shape`.
@@ -26,7 +26,7 @@ If you cannot write a clear brief, you do not understand the task well enough to
 Agent(prompt="Fix the login bug.")
 ```
 
-**Correct (goal, ruled out, pointers, scope, done, return shape):**
+**Correct (goal, ruled out, findings, pointers, scope, done, return shape):**
 
 ```text
 Agent(prompt="Users get logged out after ~5 min on Safari only. Not a cookie SameSite issue
