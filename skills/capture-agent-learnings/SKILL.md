@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Capture Agent Learnings
@@ -21,10 +21,10 @@ A project's AGENTS.md is the one memory every agent and teammate shares. When a 
 
 1. **Review**: when the task's work is done, list what the session taught: user corrections, failed attempts and what fixed them, unwritten conventions you followed, decisions you made.
 2. **Qualify**: keep only what is durable, not already enforced, and grounded in the session (`qualify-*`). Zero learnings is a normal result.
-3. **Place**: find the source-of-truth file and the section that fits; search for an existing rule first (`place-*`).
-4. **Write**: one imperative bullet with its reason, in the file's own style (`write-*`).
-5. **Report**: name each rule and its section in the final summary; ask first when it contradicts an existing rule (`report-*`).
-6. **Anchor**: if the instruction file has no capture-learnings rule, offer once to add the line below (`report-offer-anchor-rule`).
+3. **Route**: a lint rule, hook, script, or check beats prose; a lesson about a skill goes in that skill (`route-*`).
+4. **Place**: find the source-of-truth file and the section that fits; search for an existing rule first (`place-*`).
+5. **Write**: one imperative bullet with its reason, in the file's own style (`write-*`).
+6. **Report**: name each rule, tool, and follow-up; ask before contradicting a rule or adding the anchor line below (`report-*`).
 
 ## Anchor
 
@@ -44,6 +44,7 @@ A skill runs only when its description triggers; a line in AGENTS.md is loaded i
 | A decision made with the user where no convention existed | Yes |
 | What was changed in this task | No: git history has it |
 | Something the linter, types, or CI already enforce | No |
+| A mistake a lint rule, hook, or script could catch | Yes, as that tool, not as prose |
 | General good practice any agent already knows | No |
 | One user's personal preference | No: agent memory, not a checked-in file |
 
@@ -74,9 +75,10 @@ Session: the user says "we never edit an applied migration, add a new one".
 | Priority | Category | Impact | Prefix |
 |----------|----------|--------|--------|
 | 1 | Qualify | CRITICAL | `qualify-` |
-| 2 | Place | HIGH | `place-` |
-| 3 | Write | HIGH | `write-` |
-| 4 | Report | MEDIUM | `report-` |
+| 2 | Route | HIGH | `route-` |
+| 3 | Place | HIGH | `place-` |
+| 4 | Write | HIGH | `write-` |
+| 5 | Report | MEDIUM | `report-` |
 
 ## Quick Reference
 
@@ -86,21 +88,27 @@ Session: the user says "we never edit an applied migration, add a new one".
 - `qualify-not-already-enforced`: Skip what a linter, type checker, test, or existing rule already covers
 - `qualify-grounded-in-session`: A correction, a failed attempt, a convention found, or a decision made; never general advice
 
-### 2. Place (HIGH)
+### 2. Route (HIGH)
+
+- `route-tooling-before-prose`: If a lint rule, hook, script, or check can catch it, add or propose that; prose only for judgment
+- `route-skill-lessons-to-skill`: A lesson about how a skill works goes in that skill's file, not AGENTS.md
+- `route-follow-up-not-rule`: Work too big to do now is reported as a follow-up, never written as a rule
+
+### 3. Place (HIGH)
 
 - `place-source-of-truth-file`: Follow pointer files to AGENTS.md; use the nearest one in a monorepo
 - `place-existing-section`: Next to related rules; a new section only when none fits, never a "Learnings" dump
 - `place-update-not-duplicate`: Search first; extend or replace the existing rule
 
-### 3. Write (HIGH)
+### 4. Write (HIGH)
 
 - `write-one-imperative-rule`: One bullet, imperative, with real file names and commands
 - `write-include-the-why`: One clause of reason so edge cases can be judged
 - `write-match-file-style`: Same bullet format, labels, and tone as the neighbours; no date or author tags
 
-### 4. Report (MEDIUM)
+### 5. Report (MEDIUM)
 
-- `report-what-was-added`: One line per rule in the final summary, with its section
+- `report-what-was-added`: One line per rule, tool, and follow-up in the final summary
 - `report-ask-before-contradicting`: Ask before overturning a rule or codifying an unconfirmed preference
 - `report-offer-anchor-rule`: Offer once to add the standing "Capture learnings" line; add it only on a yes
 
