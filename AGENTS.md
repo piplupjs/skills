@@ -2,7 +2,7 @@
 
 ## Skills — Vercel + skills.sh (agentskills.io) compliance
 
-This repo is `npx skills`-compatible, published via `skills.sh` (`piplupjs/skills`). Skills: `code-spacing`, `coding-principles`, `write-react-code`, `react-project-structure`, `tanstack-start-project-structure`, `choose-ui-design`, `claude-delegate-and-budget`, `capture-agent-learnings`, `write-shell-commands`, `escape-stuck-tasks`.
+This repo is `npx skills`-compatible, published via `skills.sh` (`piplupjs/skills`). Skills: `code-spacing`, `coding-principles`, `write-react-code`, `react-project-structure`, `tanstack-start-project-structure`, `choose-ui-design`, `claude-delegate-and-budget`, `capture-agent-learnings`, `write-shell-commands`, `escape-stuck-tasks`, `audit-agent-instructions`, `claude-mine-session-history`, `verify-before-done`.
 
 **Frontmatter (required + recommended):**
 - `name`: kebab-case, must match folder name exactly
@@ -20,6 +20,6 @@ This repo is `npx skills`-compatible, published via `skills.sh` (`piplupjs/skill
 
 **Multi-file rules (Vercel `react-best-practices` layout):** a skill made of independent rules (e.g. `write-react-code`) keeps `SKILL.md` as the index (workflow, priority table, one-line quick reference, how to use) and puts each rule in `rules/<prefix>-<name>.md` with frontmatter (`title`, `impact`, `impactDescription`, `tags`) and Incorrect/Correct examples. `rules/_sections.md` defines sections, prefixes, and impact; `rules/_template.md` is the starting point for new rules. A lookup table that would push `SKILL.md` past the body limit goes in `rules/_<name>.md` (no frontmatter, not a rule) with a one-line pointer from `SKILL.md`, e.g. `claude-delegate-and-budget/rules/_claude-code-mapping.md`. No compiled `AGENTS.md` inside the skill (no build step to keep it in sync).
 
-**Validation:** `name` matches folder, description under limit, YAML `---` delimiters correct, file is `SKILL.md`. Check with `skills-ref validate` if available.
+**Validation:** run `python scripts/validate-skills.py` before committing; it checks name vs folder, description and body limits, `---` delimiters, `when_to_use` boundary, Anchor placement, README install line, section and anchor line, this skills list, and that every rule file and Quick Reference entry match. Enable it as a pre-commit hook once per clone with `git config core.hooksPath .githooks`. Add a check to the script instead of a line here when a new convention can be tested.
 
 **README:** Install section must list `npx skills add piplupjs/skills --skill <name>` for each skill + `--list` hint. The "Keep a skill from being skipped" section must list each skill's anchor line, identical to the one in its `SKILL.md`.

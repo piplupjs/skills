@@ -16,6 +16,9 @@ npx skills add piplupjs/skills --skill claude-delegate-and-budget
 npx skills add piplupjs/skills --skill capture-agent-learnings
 npx skills add piplupjs/skills --skill write-shell-commands
 npx skills add piplupjs/skills --skill escape-stuck-tasks
+npx skills add piplupjs/skills --skill audit-agent-instructions
+npx skills add piplupjs/skills --skill claude-mine-session-history
+npx skills add piplupjs/skills --skill verify-before-done
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -44,6 +47,9 @@ every session, so add the line for each skill you installed:
 - **Capture learnings**: before reporting a task done, use the `capture-agent-learnings` skill to add any best practice you identified, followed or created as a new rule in AGENTS.md under the relevant section.
 - **Shell commands**: use the `write-shell-commands` skill before the first terminal command of a session; never put file content or a script over 2,000 characters in a command (heredoc, `echo >`, `python -c`), write the file with the file tool and run it.
 - **Stuck tasks**: use the `escape-stuck-tasks` skill before running anything that may not return (a server, a watcher, a test suite, an install, a poll loop, a subagent); run the slow step alone with a deadline, and after two hangs of the same cause change the route instead of waiting again.
+- **Audit instructions**: when AGENTS.md or agent memory has grown by several rules since the last audit, or a rule turned out wrong, use the `audit-agent-instructions` skill to prune stale, duplicate and tool-enforceable rules.
+- **Mine session history**: about once a month, or when starting rules for a project with past sessions, use the `claude-mine-session-history` skill to find corrections and preferences that recur across sessions and were never written down.
+- **Verify before done**: before reporting a task done, use the `verify-before-done` skill: run the changed behaviour and say what was verified and what was not; "it compiles" is not proof.
 ```
 
 If you skip this, each skill offers once to add its own line the first time
@@ -149,8 +155,9 @@ subagent gets, and what effort (thinking) level each piece runs at. Covers:
 
 - inline by default; delegate only for parallel independent chunks, to keep
   bulk reading out of the main context, or for an unanchored review
-- briefing a subagent like a peer (goal, what is ruled out, pointers, scope,
-  return shape), launching in the background, and never redoing or
+- briefing a subagent like a peer (goal, what is ruled out, the findings
+  already reached, pointers, one snapshot file when it must read many small
+  files, scope, return shape), launching in the background, and never redoing or
   predicting delegated work; open questions come back to the main thread,
   and results are relayed outcome first
 - after a run hits friction (a retry, a workaround, a blocked step), offering
@@ -184,6 +191,9 @@ section it belongs to. Covers:
 - what qualifies: durable beyond the task, not already enforced by a tool or
   an existing rule, and grounded in the session (a correction, a failed
   attempt, a convention found, a decision made)
+- routing before writing: a mistake a lint rule, hook, script, or check can
+  catch becomes that tool instead of a line of prose; a lesson about a skill
+  goes in that skill; work too big for now is reported as a follow-up
 - where it goes: the source-of-truth file behind any pointer files, the
   nearest `AGENTS.md` in a monorepo, the existing section that fits, and an
   updated rule instead of a duplicate
@@ -255,6 +265,88 @@ had no bound. Covers:
   and stop tools live in Claude Code (`rules/_claude-code-mapping.md`)
 
 See `skills/escape-stuck-tasks/SKILL.md` for the index and `skills/escape-stuck-tasks/rules/` for one file per rule.
+
+### `audit-agent-instructions`
+
+Audits everything that instructs an agent in a project (`AGENTS.md` and the
+files that point to it, the agent's memory store, and installed skills) and
+prunes what no longer earns its place. The counterpart to
+`capture-agent-learnings`: that skill adds rules, this one removes them.
+Covers:
+
+- the quality bar: a line stays only if the agent would get it wrong without
+  it and it comes up often or is costly to miss
+- what gets flagged: stale names (verified against the codebase, not
+  guessed), duplicates across files, low-value and verbose lines,
+  contradictions (the user decides which wins), and session leftovers in
+  memory
+- fixes: replacing a rule with a lint rule, hook, script or CI check,
+  condensing in place, and merging narrow rules into the broader one; a new
+  rule only when two or more entries point to it
+- gathering every source into one snapshot so per-file work is only
+  verification
+- a report grouped by file with counts, an early exit when little is
+  actionable, and a question before deleting memory files git cannot restore
+
+See `skills/audit-agent-instructions/SKILL.md` for the index and `skills/audit-agent-instructions/rules/` for one file per rule.
+
+### `claude-mine-session-history`
+
+Mines a project's past Claude Code session transcripts for lessons that were
+never written down, and routes the ones that recur to the right place.
+Complements `capture-agent-learnings`, which covers the current session only.
+Covers:
+
+- gathering: finding `~/.claude/projects/<project-dir>/*.jsonl`, keeping
+  transcripts and extracts in a scratch dir outside the repo (they hold
+  secrets and personal data), and listing what is already captured
+- extracting: a stdlib-only script (`scripts/extract-sessions.py`) that turns
+  transcripts into readable user and assistant text and splits them into
+  batches (about 1 per 20 sessions, 2 to 10), then one cheap-tier subagent
+  per batch, briefed on corrections, preferences, gotchas, friction, and
+  wished-for skills
+- filtering: only what recurs across 2+ sessions, or shows an existing rule
+  is wrong; the user's own words quoted with secrets redacted; fewer,
+  stronger findings
+- routing: a findings table shown before any edit; shared rules to
+  `AGENTS.md`, personal preferences to agent memory, skill behavior to that
+  skill, and checkable mistakes to a lint rule, hook, or script
+
+See `skills/claude-mine-session-history/SKILL.md` for the index, `skills/claude-mine-session-history/rules/` for one file per rule, and `skills/claude-mine-session-history/scripts/extract-sessions.py` for the extraction script.
+
+### `verify-before-done`
+
+Makes an agent prove a change works by running the changed behaviour before
+it reports the task done, and report exactly what was and was not verified.
+A build, a type check, or a lint is a precondition, not proof. Covers:
+
+- planning the check: naming, before the first edit, the observable result
+  that proves success and how to get it, and reproducing a reported bug
+  before fixing it
+- exercising the change: the user's exact case instead of a nearby proxy, a
+  test that fails without the change and passes with it, and the real path
+  end to end (run the CLI, call the endpoint, load the page and look)
+- checking the evidence: reading the output instead of trusting an exit code
+  or truncated logs, running the related existing tests for regressions,
+  fixing the root cause instead of swallowing errors or skipping tests, and
+  inspecting delegated work by its diff, not its summary
+- reporting: what was verified and how, what was not and why, failures and
+  flaky results quoted, never "should work", and exact steps for the user
+  when a check cannot run here (a device, credentials, a missing service)
+
+See `skills/verify-before-done/SKILL.md` for the index and `skills/verify-before-done/rules/` for one file per rule.
+
+## Validating changes
+
+`python scripts/validate-skills.py` checks every skill against the
+conventions in `AGENTS.md`. Run `git config core.hooksPath .githooks` once
+per clone to run it as a pre-commit hook.
+
+## Credits
+
+`capture-agent-learnings` routing, `audit-agent-instructions`,
+`claude-mine-session-history`, and `verify-before-done` draw on ideas from
+[poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) (MIT).
 
 ## License
 
