@@ -1,6 +1,6 @@
 ---
 name: choose-ui-design
-description: Chooses where a UI's design comes from before building it — reference patterns from Mobbin and Kargul's swipe file, base components from shadcn/ui or AlignUI Pro, page sections from shadcnblocks, motion from Aceternity UI or React Bits, bento layouts from bentogrids.com, and backgrounds from grainient.supply — then adapts the pick to the project's tokens. Use when building or redesigning a page, landing page, dashboard, or screen, or when the user says "make it look good", "make it modern", "this looks generic", "design a hero", "add a bento grid", "nicer background", "which component library", or "find inspiration".
+description: Chooses where each layer of a UI's design comes from before building it (references, base components, sections, motion, backgrounds; Mobbin, shadcn/ui, AlignUI, Aceternity UI, React Bits) and adapts the pick to the project's tokens. Use when building or redesigning a page, landing page, dashboard, or screen, or when the user says "make it look good", "make it modern", "this looks generic", "design a hero", "add a bento grid", "nicer background", "which component library", or "find inspiration".
 when_to_use: |
   - Building a new page, screen, section, or app shell where the look is not already fully specified
   - User asks for a better or more modern look: "make it pop", "this looks generic", "looks like AI made it", "polish the UI"
@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Choose UI Design
