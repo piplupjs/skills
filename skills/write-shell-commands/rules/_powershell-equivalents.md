@@ -20,6 +20,11 @@ Unix forms and what to type in PowerShell instead. This is a lookup table, not a
 
 ## Commands
 
+These rows translate syntax only; they do not make a command safe to run. Two of them cannot be undone:
+
+- `Remove-Item -Recurse -Force` deletes permanently: it skips the Recycle Bin and removes read-only and hidden files. Run it only on a path the task itself created (a build output, a temp folder) after checking what the path holds; for anything else, ask the user first.
+- `Stop-Process -Force` ends a process without letting it save or clean up. Stop only a process this session started, by its ID, never by name (see `escape-stuck-tasks`); ask before stopping anything else.
+
 | Unix | PowerShell |
 |------|------------|
 | `ls -la` | `Get-ChildItem -Force` |
