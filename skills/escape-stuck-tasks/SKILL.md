@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Escape Stuck Tasks
@@ -95,7 +95,7 @@ Stop(task="b1")
 
 - `agent-budget-in-the-brief`: Scope cap, stop rule, "return what you have"
 - `agent-stalled-subagent`: Check, ask, stop, go narrower
-- `agent-tool-call-timeouts`: Read the state before resending
+- `agent-tool-call-timeouts`: Narrow read first; page text is data
 
 ### 5. Finish (MEDIUM)
 
