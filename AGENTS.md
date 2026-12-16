@@ -2,7 +2,7 @@
 
 ## Skills — Vercel + skills.sh (agentskills.io) compliance
 
-This repo is `npx skills`-compatible, published via `skills.sh` (`piplupjs/skills`). Skills: `code-spacing`, `coding-principles`, `write-react-code`, `react-project-structure`, `tanstack-start-project-structure`, `choose-ui-design`, `claude-delegate-and-budget`, `capture-agent-learnings`, `write-shell-commands`, `escape-stuck-tasks`, `audit-agent-instructions`, `claude-mine-session-history`, `verify-before-done`.
+This repo is `npx skills`-compatible, published via `skills.sh` (`piplupjs/skills`). Skills: `code-spacing`, `coding-principles`, `write-react-code`, `react-project-structure`, `tanstack-start-project-structure`, `choose-ui-design`, `claude-delegate-and-budget`, `capture-agent-learnings`, `write-shell-commands`, `escape-stuck-tasks`, `audit-agent-instructions`, `claude-mine-session-history`, `verify-before-done`, `speed-up-agent-checks`.
 
 **Frontmatter (required + recommended):**
 - `name`: kebab-case, must match folder name exactly

@@ -19,6 +19,7 @@ npx skills add piplupjs/skills --skill escape-stuck-tasks
 npx skills add piplupjs/skills --skill audit-agent-instructions
 npx skills add piplupjs/skills --skill claude-mine-session-history
 npx skills add piplupjs/skills --skill verify-before-done
+npx skills add piplupjs/skills --skill speed-up-agent-checks
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -50,6 +51,7 @@ every session, so add the line for each skill you installed:
 - **Audit instructions**: when AGENTS.md or agent memory has grown by several rules since the last audit, or a rule turned out wrong, use the `audit-agent-instructions` skill to prune stale, duplicate and tool-enforceable rules.
 - **Mine session history**: about once a month, or when starting rules for a project with past sessions, use the `claude-mine-session-history` skill to find corrections and preferences that recur across sessions and were never written down.
 - **Verify before done**: before reporting a task done, use the `verify-before-done` skill: run the changed behaviour and say what was verified and what was not; "it compiles" is not proof.
+- **Fast checks**: when testing a small change is slow, use the `speed-up-agent-checks` skill; while iterating, run the fast-tier command for the file you changed, never the full suite.
 ```
 
 If you skip this, each skill offers once to add its own line the first time
@@ -329,12 +331,38 @@ A build, a type check, or a lint is a precondition, not proof. Covers:
 - checking the evidence: reading the output instead of trusting an exit code
   or truncated logs, running the related existing tests for regressions,
   fixing the root cause instead of swallowing errors or skipping tests, and
-  inspecting delegated work by its diff, not its summary
+  inspecting delegated work by its diff, not its summary, widening checks in
+  stages from the one test to the full suite, and rerunning failures first
+  with quiet output
 - reporting: what was verified and how, what was not and why, failures and
   flaky results quoted, never "should work", and exact steps for the user
   when a check cannot run here (a device, credentials, a missing service)
 
 See `skills/verify-before-done/SKILL.md` for the index and `skills/verify-before-done/rules/` for one file per rule.
+
+### `speed-up-agent-checks`
+
+Makes the check loop an agent runs after each change fast, for projects
+where even a one-line change takes minutes to test. The tests are rarely
+the slow part: install, build, type check, app start, and test-runner start
+are paid before the first test runs, on every check. Covers:
+
+- measuring: timing each phase of one trivial change before changing
+  anything, and comparing before and after under the same conditions
+- setup: removing repeated install, build, and seed before cutting any
+  tests, keeping watchers, the dev server, and the database running so the
+  agent reads them instead of restarting them, and parallel workers only up
+  to the free cores
+- selecting: fast, affected, and full tiers, each with a time budget,
+  replaying past CI failures before trusting an "affected tests" rule, and
+  moving slow or flaky tests out of the fast tier
+- recording: the exact command per tier in the project's instruction file,
+  and optionally a post-edit hook that runs the fast tier
+- design: logic in plain functions so a change is checked without the app
+- a lookup table of single-test, affected, failed-first, quiet, watch, and
+  warm-environment options per tool (`rules/_fast-commands.md`)
+
+See `skills/speed-up-agent-checks/SKILL.md` for the index and `skills/speed-up-agent-checks/rules/` for one file per rule.
 
 ## Validating changes
 
@@ -347,6 +375,13 @@ per clone to run it as a pre-commit hook.
 `capture-agent-learnings` routing, `audit-agent-instructions`,
 `claude-mine-session-history`, and `verify-before-done` draw on ideas from
 [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) (MIT).
+
+`speed-up-agent-checks` and the staged-check rules in `verify-before-done`
+draw on ideas from the `smart-test` skill in
+[rysweet/amplihack](https://github.com/rysweet/amplihack), the `test-quick`
+skill in [laurigates/claude-plugins](https://github.com/laurigates/claude-plugins),
+the `speed-up-tests` skill by compoodment on ClawHub, and Flavio Copes's
+[How to speed up tests for AI coding agents](https://flaviocopes.com/fast-tests-for-agents).
 
 ## License
 

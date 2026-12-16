@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Verify Before Done
@@ -91,6 +91,8 @@ and export invoice INV-1042 to check.
 
 - `check-read-the-output`: Exit code and silence are not success; read the result
 - `check-run-related-tests`: Scoped existing tests for regressions
+- `check-widen-in-stages`: Narrowest check first; widen only after it passes
+- `check-failures-first-quiet-output`: Failed tests first, stop early, read only failures
 - `check-fix-root-not-symptom`: No swallowed errors, skipped tests, or loosened asserts
 - `check-delegated-work-directly`: Inspect the diff and behaviour, not the summary
 
