@@ -20,6 +20,7 @@ npx skills add piplupjs/skills --skill audit-agent-instructions
 npx skills add piplupjs/skills --skill claude-mine-session-history
 npx skills add piplupjs/skills --skill verify-before-done
 npx skills add piplupjs/skills --skill speed-up-agent-checks
+npx skills add piplupjs/skills --skill define-agent-roles
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -52,6 +53,7 @@ every session, so add the line for each skill you installed:
 - **Mine session history**: about once a month, or when starting rules for a project with past sessions, use the `claude-mine-session-history` skill to find corrections and preferences that recur across sessions and were never written down.
 - **Verify before done**: before reporting a task done, use the `verify-before-done` skill: run the changed behaviour and say what was verified and what was not; "it compiles" is not proof.
 - **Fast checks**: when testing a small change is slow, use the `speed-up-agent-checks` skill; while iterating, run the fast-tier command for the file you changed, never the full suite.
+- **Agent roles**: before creating or changing a subagent or agent role file, use the `define-agent-roles` skill: add a role only when it changes what the agent sees, can do, or returns, and define it by its tools, input, Do NOT list and output.
 ```
 
 If you skip this, each skill offers once to add its own line the first time
@@ -363,6 +365,30 @@ are paid before the first test runs, on every check. Covers:
   warm-environment options per tool (`rules/_fast-commands.md`)
 
 See `skills/speed-up-agent-checks/SKILL.md` for the index and `skills/speed-up-agent-checks/rules/` for one file per rule.
+
+### `define-agent-roles`
+
+Designs an agent role (a saved subagent or agent definition) as a contract
+instead of a persona, and first decides whether a separate role is needed.
+A role helps only when it changes what the agent sees, what it can do, or
+what it must return; a title or a "senior engineer" line does not. Covers:
+
+- deciding: the split test, and extending or merging an existing role
+  (including the harness's built-ins) before adding one
+- the contract: tools listed explicitly and kept to what the job needs,
+  input that excludes the author's conclusion for checking roles, a Do NOT
+  list naming the shortcut the role is tempted to take, a fixed output with
+  evidence per claim and a "Not checked" line, skills named instead of
+  pasted know-how, and a description written as what, when, and not-for
+- wiring: the role that made a change never gives the final verdict, one
+  role asks the user before irreversible actions, and chained roles hand
+  off through files
+- maintaining: testing a role on a planted fault before relying on it,
+  fixing each miss with one specific line, and retiring idle roles
+- a role file template, common roles with their tools and limits, and the
+  Claude Code fields (`rules/_role-template.md`)
+
+See `skills/define-agent-roles/SKILL.md` for the index and `skills/define-agent-roles/rules/` for one file per rule.
 
 ## Validating changes
 

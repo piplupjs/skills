@@ -11,7 +11,7 @@ tags: decide, review, anchoring, second-opinion
 
 Review by the author is anchored: you already believe the code works. A fresh agent has no anchor only if you do not hand it one. An agent given your hypothesis tends to return it confirmed, so give it the code and the question, not your conclusion.
 
-- For a review: the diff, the intent, and "find what is wrong", not "confirm this is fine".
+- For a review: the diff, the intent, and "find what is wrong", not "confirm this is fine"; ask for the input that breaks each finding, and treat a finding without one as unverified.
 - For a diagnosis: the symptom and the evidence; ask for ranked candidates with evidence for each.
 - For a decision: the options stated symmetrically, with the same level of detail each.
 - Ask for what it could not verify, so silence is not mistaken for approval.
