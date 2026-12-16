@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Claude Delegate and Budget
