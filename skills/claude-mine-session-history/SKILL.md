@@ -10,12 +10,12 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Claude Mine Session History
 
-Every correction the user typed in an old session is evidence of a rule nobody wrote down. Read the project's past transcripts, keep only what recurs, and route each finding to the place that will stop it recurring. Complements `capture-agent-learnings`, which covers the current session only. Transcripts hold secrets and personal data: everything stays local.
+Every correction the user typed in an old session is evidence of a rule nobody wrote down. Read the project's past transcripts, keep only what recurs, and route each finding to the place that will stop it recurring. Complements `capture-agent-learnings`, which covers the current session only. Transcripts hold secrets and personal data: the files stay on this machine, but the text agents read goes to the model provider, so the script redacts common secret formats first. It cannot catch every one.
 
 ## Workflow
 

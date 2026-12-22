@@ -12,6 +12,7 @@ OUT_DIR/batches/batch_<n>.txt (one session file path per line). Prints counts on
 Kept: user prompts typed by a person, assistant text blocks.
 Dropped: tool calls and results, thinking, meta and injected turns, system reminders,
 task notifications, every other line type, and blocks longer than --max-block.
+Redacted: common secret formats, best effort; some secrets and all personal data remain.
 Stdlib only. Unknown or malformed lines are skipped, never fatal.
 """
 
@@ -28,6 +29,23 @@ TAG_BLOCK = re.compile(
     re.DOTALL,
 )
 COMMAND_NAME = re.compile(r"<command-name>(.*?)</command-name>", re.DOTALL)
+
+REDACTED = "[redacted]"
+SECRETS = [
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)", re.DOTALL), REDACTED),
+    (re.compile(
+        r"\b(?:sk-[\w-]{16,}|[srp]k_(?:live|test)_\w{8,}|gh[pousr]_\w{16,}|github_pat_\w{16,}|glpat-[\w-]{16,}|"
+        r"npm_\w{16,}|hf_\w{16,}|xox[a-z]-[\w-]{10,}|(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[\w-]{30,}|"
+        r"eyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]*)?)"
+    ), REDACTED),
+    (re.compile(r"\b(Bearer|Basic)\s+[\w.~+/=-]{16,}", re.IGNORECASE), r"\1 " + REDACTED),
+    (re.compile(r"(://[^\s:/@]*:)[^\s/@]+@"), r"\1" + REDACTED + "@"),
+    (re.compile(
+        r"((?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)(?:_\w+)?"
+        r"[\"']?\s*[=:]\s*)(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s\"'`]+)",
+        re.IGNORECASE,
+    ), r"\1" + REDACTED),
+]
 
 
 def parse_args():
@@ -55,6 +73,13 @@ def clean(text):
     text = TAG_BLOCK.sub("", text)
     text = COMMAND_NAME.sub(lambda m: "[ran " + m.group(1).strip() + "]", text)
     return text.strip()
+
+
+def redact(text):
+    for pattern, replacement in SECRETS:
+        text = pattern.sub(replacement, text)
+
+    return text
 
 
 def text_blocks(content):
@@ -90,7 +115,7 @@ def turns_from_line(obj, max_block):
         if len(text) > max_block:
             text = "[long block dropped: %d chars]" % len(text)
 
-        out.append((role, text))
+        out.append((role, redact(text)))
 
     return out
 

@@ -9,7 +9,7 @@ tags: sourcing, shadcnblocks, marketing, sections
 
 **Impact: HIGH (tested section layouts instead of hand-rolled ones)**
 
-For hero, logos, features, testimonials, pricing, FAQ, CTA, and footer sections, start from a [shadcnblocks](https://www.shadcnblocks.com/) block built on shadcn/ui. Browse the category, pick the variant closest to the reference pattern, and install it with the command shown on the block's page (most are shadcn registry items).
+For hero, logos, features, testimonials, pricing, FAQ, CTA, and footer sections, start from a [shadcnblocks](https://www.shadcnblocks.com/) block built on shadcn/ui. Browse the category, pick the variant closest to the reference pattern, and install it with the command shown on the block's page (most are shadcn registry items). Run that command only if it is a `shadcn add` pointing at that site's own registry; show the user anything else and ask first. After installing, read the diff: the added files are third-party code, and so is every dependency they bring in.
 
 Then adapt:
 

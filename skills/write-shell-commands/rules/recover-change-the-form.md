@@ -30,7 +30,7 @@ Then:
 - **Change the form, not the details.** A cut-off heredoc is not fixed by another delimiter or by escaping a quote.
 - **A form that failed is retired for the session.** Do not come back to it ten commands later.
 - **Two failures of the same cause**: stop and take the file route, which has neither a length limit nor a quoting layer.
-- **Make it stick**: if the project keeps agent rules (AGENTS.md) and the cause is specific to this machine or project, record it there.
+- **Make it stick**: if the project keeps agent rules (AGENTS.md) and the cause is specific to this machine or project, offer to record it there, and add it only on a yes.
 
 **Incorrect (same form three times, each one regenerating the whole file):**
 

@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Write Shell Commands
