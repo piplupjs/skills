@@ -9,7 +9,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Review UI
@@ -25,13 +25,13 @@ Report failures you can show, not preferences. Change nothing unless asked. Not 
    node <this skill's folder>/scripts/scan-ui.mjs <files or folders in scope>
    ```
 
-   It only reads, and prints places to check, their rules, and the words on screen. If it cannot run, search for the table's triggers, read those rule files, and say so. Do the same for a missing skill's area.
-3. **Read the project's rules.** `DESIGN.md`, instruction files, tokens, shared components. A deliberate, consistent convention is not a finding. The same thing done two ways is.
-4. **Use it.** Run the app if you can. Complete the flow by mouse, then keyboard; look at 320 px, desktop, and both themes. For a diff, compare with the base branch.
+   It prints places to check, their rules, and the words on screen. If it cannot run, search for the table's triggers, read those rule files, and say so. Do so for a missing skill too.
+3. **Read the project's rules.** `DESIGN.md`, instruction files, tokens, shared components. A consistent convention is not a finding, unless it fails people: an accessibility gap in a shared part is one finding. The same thing done two ways is too.
+4. **Use it.** Run the app if you can. Complete the flow by mouse, then keyboard; try 320 px, desktop, both themes. For a diff, compare with the base branch.
 5. **Answer every place the scan lists**: finding, fine, or not verified. Then look for what a pattern cannot see, in table order.
-6. **Compare the words with the code.** For each text that names options, effects, or limits, list the cases the code handles. A message that leaves one out, or is wrong for one, is a finding: "Your files are deleted" when shared links go too.
-7. **Merge.** One root cause is one finding with all its locations. Fix a token or shared component before each leaf.
-8. **Report** in the format below, by severity, then table order. 15 findings at most, but list every High. Then stop.
+6. **Compare the words with the code.** Fill in the scan's part 3 table: the cases in the code, then those in the text. A missing or wrong one is a finding. Check part 4 the same way.
+7. **Merge.** One root cause is one finding with all its locations. Fix shared parts before leaves.
+8. **Report** in the format below, by severity, then table order. 15 findings at most, but list every High.
 
 | Order | Question | Skill | Trigger → rule files |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Suggest the smallest fix: delete → native element → existing token or compon
 | 1 | High | `InviteDialog.tsx:41` | Close is a `div`; Tab skips it (tested) | `<button aria-label="Close">` |
 | 2 | Medium | `InviteDialog.tsx:58` | Failure shows "Error"; typed emails are lost (forced a 500) | Keep the input, say what failed, offer retry |
 
-Scan: 14 places; 9 findings, 4 fine, 1 not verified (contrast on the photo).
+Scan answers: one line per question. Fixed sets: the filled-in table.
 Checked: keyboard, 320 px, failed request, words. Not checked: screen reader.
 Working well: focus returns to the trigger; empty state has one clear action.
 ```

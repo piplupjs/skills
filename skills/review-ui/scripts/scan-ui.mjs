@@ -20,7 +20,8 @@ const SKIP_FOLDER = new Set(["node_modules", "dist", "build", "out", "coverage",
 // An agent's shell cuts long output, so each part has its own budget.
 const MAX_PLACES = 6;
 const MAX_RULE_CHARS = 650;
-const MAX_TEXT_CHARS = 10_000;
+const MAX_TEXT_CHARS = 8_000;
+const MAX_SETS = 15;
 const MAX_SHARED_DEPTH = 4;
 
 const SKILLS = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -360,6 +361,9 @@ function wordsIn(file, messages) {
   return words;
 }
 
+/** Words that name a fixed set ("both", "saving and sharing"), which go stale when a case is added. */
+const NAMES_A_SET = /\b(both|either|neither)\b|\b\w+(ing|ed|s) (?:and|or) \w+\1\b/i;
+
 // ─── Rules ───────────────────────────────────────────────────────────
 
 /** A rule's guidance, without its frontmatter, heading, impact line, or examples. */
@@ -445,7 +449,8 @@ function main() {
     console.log(`  Rules: ${check.rules.map((rule) => basename(rule)).join(", ")}`);
   }
 
-  console.log(`\n${count} places in all.`);
+  console.log(`\n${count} places in all. In the report, give each question above one line: finding (its number), fine (why), or not verified.`);
+  console.log("A gap marked (shared) is a finding even when every screen has it: report it once, against the shared file.");
   console.log("\n# 2. The rules (shortened; open the file for the examples)\n");
 
   for (const rule of rules) {
@@ -454,9 +459,26 @@ function main() {
     console.log(`- ${basename(rule)}: ${text}${path ? `\n  ${path}` : ""}`);
   }
 
-  console.log("\n# 3. Words on screen (compare each with what the code does)\n");
-
   const messages = loadMessages(root);
+  const sets = new Map(
+    files.flatMap((file) =>
+      [...wordsIn(file, messages)]
+        .filter(([, text]) => NAMES_A_SET.test(text))
+        .map(([key, text]) => [text, `${relative(root, file.path).replaceAll("\\", "/")}, ${key}`]),
+    ),
+  );
+
+  if (sets.size > 0) {
+    console.log("\n# 3. Words that name a fixed set\n");
+    console.log("Put this table in the report, filled in. Find the cases in the code (type, options, branches), not in the text.");
+    console.log("A case the code has and the text lacks is a finding.\n");
+    console.log("| Text | Where | Cases in the code | Cases in the text | Stale? |\n|---|---|---|---|---|");
+    [...sets].slice(0, MAX_SETS).forEach(([text, place]) => console.log(`| ${text.replaceAll("|", "/")} | ${place} | ? | ? | ? |`));
+    console.log(sets.size > MAX_SETS ? `\n${sets.size - MAX_SETS} more left out.` : "");
+  }
+
+  console.log("\n# 4. All words on screen (compare with what the code does)\n");
+
   const printed = new Set();
   let size = 0;
   let left = 0;
