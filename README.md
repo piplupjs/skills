@@ -478,7 +478,8 @@ See `skills/remember-ui-decisions/SKILL.md`.
 
 Reviews a screen, flow, or UI diff in one pass using the skills above, and
 returns one ranked list with evidence, fixes, and a ship or do-not-ship
-verdict.
+verdict. A small read-only script (Node, no packages) finds the places to
+check and lists the words on screen, to compare with what the code does.
 
 See `skills/review-ui/SKILL.md`.
 

@@ -9,42 +9,45 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Review UI
 
-Report failures you can show, not preferences. Change nothing unless the user also asked for fixes. Not for logic, data, or security review.
+Report failures you can show, not preferences. Change nothing unless asked. Not for logic or security review.
 
 ## Workflow
 
-1. **Scope.** State it: the screen, flow, or diff, plus what is left out. If it is too large, take one complete flow. For a diff, include screens using a changed shared component or token.
-2. **Read the project's rules.** `DESIGN.md`, instruction files, tokens, shared components. A deliberate, consistent convention is not a finding. The same thing done two ways is.
-3. **Use it.** Run the app if you can; if not, review from code and say so in the verdict. Complete the flow by mouse, then by keyboard; look at 320 px, desktop, and both themes. For a diff, compare with the base branch.
-4. **Check in this order**, using the skill for each if it is installed. Take their checks, not their report formats, fixtures, or Anchor offers.
-5. **Open the rules.** A skill's main page is only an index. For each trigger found in the code, read the rule files named in the table and check every match. Do this before writing findings; name the files in the report.
-6. **Merge.** One root cause is one finding with all its locations. A token or shared-component fix comes before fixing each leaf.
-7. **Report** in the format below, by severity, then by the order in the table. 15 findings at most, but list every High. Then stop.
+1. **Scope.** State what is in and what is left out. If too large, take one complete flow. For a diff, include screens using a changed shared part.
+2. **Scan before you judge.** From the project, run:
 
-| Order | Question | Skill | Trigger in the code → rule files |
+   ```bash
+   node <this skill's folder>/scripts/scan-ui.mjs <files or folders in scope>
+   ```
+
+   It only reads, and prints places to check, their rules, and the words on screen. If it cannot run, search for the table's triggers, read those rule files, and say so. Do the same for a missing skill's area.
+3. **Read the project's rules.** `DESIGN.md`, instruction files, tokens, shared components. A deliberate, consistent convention is not a finding. The same thing done two ways is.
+4. **Use it.** Run the app if you can. Complete the flow by mouse, then keyboard; look at 320 px, desktop, and both themes. For a diff, compare with the base branch.
+5. **Answer every place the scan lists**: finding, fine, or not verified. Then look for what a pattern cannot see, in table order.
+6. **Compare the words with the code.** For each text that names options, effects, or limits, list the cases the code handles. A message that leaves one out, or is wrong for one, is a finding: "Your files are deleted" when shared links go too.
+7. **Merge.** One root cause is one finding with all its locations. Fix a token or shared component before each leaf.
+8. **Report** in the format below, by severity, then table order. 15 findings at most, but list every High. Then stop.
+
+| Order | Question | Skill | Trigger → rule files |
 |---|---|---|---|
-| 1 | Can everyone operate it? | `make-ui-accessible` | `onClick`, overlay, `outline-none` → `semantic-*`, `keyboard-*`; inputs → `form-*`; text color, status, fixed size → `perceive-*` |
-| 2 | Does it survive real use? | `stress-test-ui` | lists, user text, `truncate`, flex rows → `data-*`, `box-*`; requests → `time-*` |
-| 3 | Is the next step clear? | `polish-ui` | labels, messages, states → `state-*`, `layout-*` |
+| 1 | Can everyone operate it? | `make-ui-accessible` | `onClick`, overlay, `outline-none` → `semantic-*`, `keyboard-*`; inputs → `form-*`; color → `perceive-*` |
+| 2 | Does it survive real use? | `stress-test-ui` | lists, user text, `truncate` → `data-*`, `box-*`; requests → `time-*` |
+| 3 | Is the next step clear, and true? | `polish-ui` | labels, messages, states → `state-*`, `layout-*` |
 | 4 | Does it look intended? | `polish-ui` | the rest |
-| 5 | Does motion help or delay? | `animate-ui` | `transition`, `animation` → `gate-*`, `build-*`, `guard-*` |
-
-If a skill is missing, check that area and say so.
+| 5 | Does motion help or delay? | `animate-ui` | `transition`, `animation` → all |
 
 ## Severity
 
-- **High**: blocks a task, loses or misstates data, or hides content or a control.
+- **High**: blocks a task, loses or misstates data, or hides content or a control. Words that misstate a money, access, or delete action are High.
 - **Medium**: slows people down, confuses them, or breaks the product's own consistency.
-- **Low**: cosmetic, in one place.
+- **Low**: cosmetic, in one place; or it only might break.
 
-`stress-test-ui` maps as Broken → High, Ugly → Medium or Low, Fragile → Low.
-
-Always High once confirmed: an action that cannot be reached by keyboard; a control with no name or no visible focus; text below its contrast minimum; content cut off at 320 px or 200% zoom; meaning shown by color alone; an irreversible action with no confirmation; an error with no way forward; large movement, such as a dialog growing from nothing, that ignores reduced motion.
+Always High once confirmed: an action that cannot be reached by keyboard; a control with no name or no visible focus; text below its contrast minimum; content cut off at 320 px or 200% zoom; meaning shown by color alone; an irreversible action with no confirmation; an error with no way forward; large movement that ignores reduced motion.
 
 Suggest the smallest fix: delete → native element → existing token or component → corrected value → something new.
 
@@ -58,8 +61,8 @@ Suggest the smallest fix: delete → native element → existing token or compon
 | 1 | High | `InviteDialog.tsx:41` | Close is a `div`; Tab skips it (tested) | `<button aria-label="Close">` |
 | 2 | Medium | `InviteDialog.tsx:58` | Failure shows "Error"; typed emails are lost (forced a 500) | Keep the input, say what failed, offer retry |
 
-Rules read: `keyboard-dialog-focus`, `perceive-contrast`, `time-slow-failed-and-fast`.
-Checked: keyboard, 320 px, failed request. Not checked: screen reader.
+Scan: 14 places; 9 findings, 4 fine, 1 not verified (contrast on the photo).
+Checked: keyboard, 320 px, failed request, words. Not checked: screen reader.
 Working well: focus returns to the trigger; empty state has one clear action.
 ```
 
@@ -70,17 +73,10 @@ Working well: focus returns to the trigger; empty state has one clear action.
 
 ## Example
 
-**Before (taste, no location, nothing to do):**
-
 ```text
-The spacing feels a bit off and the modal could be more modern.
-```
-
-**After:**
-
-```text
-Medium, `InviteDialog.tsx:22`: label-to-field and field-to-field gaps are both 16 px,
-so labels read as belonging to the field above. Use 6 and 20 px.
+Before: The spacing feels a bit off and the modal could be more modern.
+After:  Medium, `InviteDialog.tsx:22`: label and field gaps are both 16 px, so labels
+        read as belonging to the field above. Use 6 and 20 px.
 ```
 
 ## Anchor

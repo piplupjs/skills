@@ -113,6 +113,7 @@ def check_skill(folder):
     check_anchor(name, body)
     check_registered(name)
     check_rules(name, folder, body)
+    check_scripts(name, folder)
 
 
 def check_anchor(name, body):
@@ -180,6 +181,20 @@ def check_rules(name, folder, body):
 
         if top_level_value(frontmatter, "impact") not in IMPACTS:
             fail(name, f"rules/{stem}.md impact is not one of {sorted(IMPACTS)}")
+
+
+def check_scripts(name, folder):
+    """A bundled script nobody is told to run is dead; a named one that is missing breaks the skill."""
+    text = "\n".join(p.read_text(encoding="utf-8") for p in folder.rglob("*.md"))
+    files = {p.name for p in (folder / "scripts").glob("*") if p.is_file()}
+    named = set(re.findall(r"\bscripts/([\w-]+\.(?:mjs|js|py|sh))", (folder / "SKILL.md").read_text(encoding="utf-8")))
+
+    for unused in sorted(f for f in files if f not in text):
+        fail(name, f"scripts/{unused} is not mentioned in the skill")
+
+    if files:
+        for missing in sorted(named - files):
+            fail(name, f"SKILL.md names scripts/{missing}, which does not exist")
 
 
 def check_plugin():
