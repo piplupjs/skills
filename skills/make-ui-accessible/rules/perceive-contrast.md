@@ -15,6 +15,7 @@ Check the pairs that usually fail:
 
 - muted text on a tinted card
 - placeholder text, and white text on a mid-tone brand button
+- mid-tone status text on white: Tailwind's `text-red-500` is about 3.8:1 and fails; `text-red-600` passes
 - text over images or gradients: measure the worst spot, or add a scrim
 - colors with opacity: measure the result, not the token
 - all of these again in dark mode, on hover, and when selected
