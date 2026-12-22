@@ -35,10 +35,16 @@ SECRETS = [
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)", re.DOTALL), REDACTED),
     (re.compile(
         r"\b(?:sk-[\w-]{16,}|[srp]k_(?:live|test)_\w{8,}|gh[pousr]_\w{16,}|github_pat_\w{16,}|glpat-[\w-]{16,}|"
-        r"npm_\w{16,}|hf_\w{16,}|xox[a-z]-[\w-]{10,}|(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[\w-]{30,}|"
+        r"npm_\w{16,}|whsec_[\w+/=-]{16,}|hf_\w{16,}|xox[a-z]-[\w-]{10,}|(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[\w-]{30,}|"
         r"eyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]*)?)"
     ), REDACTED),
     (re.compile(r"\b(Bearer|Basic)\s+[\w.~+/=-]{16,}", re.IGNORECASE), r"\1 " + REDACTED),
+    (re.compile(r"\b((?:set-)?cookie:\s*)[^\n\"']+", re.IGNORECASE), r"\1" + REDACTED),
+    (re.compile(
+        r"((?<![\w-])--?(?:[a-z]+-)*(?:password|passwd|pwd|secret|token|api-?key|access-?key|private-?key)\s+)"
+        r"(?!-)(?:\"[^\"\n]*\"|'[^'\n]*'|[^\s\"'`]+)",
+        re.IGNORECASE,
+    ), r"\1" + REDACTED),
     (re.compile(r"(://[^\s:/@]*:)[^\s/@]+@"), r"\1" + REDACTED + "@"),
     (re.compile(
         r"((?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)(?:_\w+)?"
