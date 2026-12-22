@@ -1,0 +1,15 @@
+{
+  "name": "piplupjs",
+  "description": "Agent skills for clean code, React structure, UI design and review, and efficient, verified agent work.",
+  "owner": {
+    "name": "piplupjs",
+    "url": "https://github.com/piplupjs"
+  },
+  "plugins": [
+    {
+      "name": "piplupjs",
+      "source": "./",
+      "description": "Agent skills for clean code, React structure, UI design and review, and efficient, verified agent work."
+    }
+  ]
+}

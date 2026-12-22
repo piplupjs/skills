@@ -1,0 +1,17 @@
+{
+  "name": "piplupjs",
+  "description": "Agent skills for clean code, React structure, UI design and review, and efficient, verified agent work.",
+  "author": {
+    "name": "piplupjs"
+  },
+  "homepage": "https://github.com/piplupjs/skills",
+  "repository": "https://github.com/piplupjs/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "ui",
+    "accessibility",
+    "react",
+    "code-quality"
+  ]
+}

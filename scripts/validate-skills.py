@@ -5,6 +5,7 @@ Usage: python scripts/validate-skills.py
 Exits 1 and lists each problem when any check fails. Standard library only.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -181,11 +182,38 @@ def check_rules(name, folder, body):
             fail(name, f"rules/{stem}.md impact is not one of {sorted(IMPACTS)}")
 
 
+def check_plugin():
+    """The marketplace must offer the plugin, and the README must say how to install it."""
+    manifests = {}
+
+    for name in ("plugin", "marketplace"):
+        path = ROOT / ".claude-plugin" / f"{name}.json"
+
+        try:
+            manifests[name] = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            errors.append(f".claude-plugin/{name}.json: {error}")
+            return
+
+    plugin, marketplace = manifests["plugin"], manifests["marketplace"]
+
+    if plugin.get("name") not in [p.get("name") for p in marketplace.get("plugins", [])]:
+        errors.append(".claude-plugin/marketplace.json: does not list the plugin in plugin.json")
+
+    if "version" in plugin:
+        errors.append(".claude-plugin/plugin.json: remove 'version' so every commit is an update")
+
+    if f"/plugin install {plugin.get('name')}@{marketplace.get('name')}\n" not in README:
+        errors.append("README.md: no '/plugin install' line that matches the manifests")
+
+
 def main():
     folders = sorted(p for p in SKILLS.iterdir() if p.is_dir())
 
     for folder in folders:
         check_skill(folder)
+
+    check_plugin()
 
     if "--list" not in README:
         errors.append("README.md: Install section has no '--list' hint")

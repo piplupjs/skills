@@ -10,7 +10,7 @@ when_to_use: |
 license: MIT
 metadata:
   author: piplupjs
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Choose UI Design
@@ -23,7 +23,7 @@ Pick each layer of a UI from the source that does it best, after looking at how 
 2. **Reference**: find 2–3 real examples of the same screen or flow and write down the pattern, not the pixels (`inspire-*`).
 3. **Source**: one base system, then one source per layer from the map below (`source-*`).
 4. **Fit**: map everything to the project's tokens, stay in the motion budget (`fit-*`).
-5. **Report**: tell the user which reference and source each layer came from and why.
+5. **Report**: tell the user which reference and source each layer came from and why. Next, if installed: `polish-ui` for the details, `stress-test-ui` for real data.
 
 ## Source Map
 

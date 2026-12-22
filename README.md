@@ -21,6 +21,13 @@ npx skills add piplupjs/skills --skill claude-mine-session-history
 npx skills add piplupjs/skills --skill verify-before-done
 npx skills add piplupjs/skills --skill speed-up-agent-checks
 npx skills add piplupjs/skills --skill define-agent-roles
+npx skills add piplupjs/skills --skill animate-ui
+npx skills add piplupjs/skills --skill polish-ui
+npx skills add piplupjs/skills --skill make-ui-accessible
+npx skills add piplupjs/skills --skill stress-test-ui
+npx skills add piplupjs/skills --skill compare-ui-variants
+npx skills add piplupjs/skills --skill remember-ui-decisions
+npx skills add piplupjs/skills --skill review-ui
 ```
 
 Add `-g` to install globally instead of per-project, or `-a <agent>` to
@@ -31,6 +38,16 @@ List everything in this repo first if you want to see what's available:
 ```bash
 npx skills add piplupjs/skills --list
 ```
+
+Or install every skill at once as a Claude Code plugin:
+
+```text
+/plugin marketplace add piplupjs/skills
+/plugin install piplupjs@piplupjs
+```
+
+Plugin skills are namespaced, for example `/piplupjs:review-ui`. Use either
+the plugin or `npx skills`, not both, or each skill loads twice.
 
 ## Keep a skill from being skipped
 
@@ -54,6 +71,13 @@ every session, so add the line for each skill you installed:
 - **Verify before done**: before reporting a task done, use the `verify-before-done` skill: run the changed behaviour and say what was verified and what was not; "it compiles" is not proof.
 - **Fast checks**: when testing a small change is slow, use the `speed-up-agent-checks` skill; while iterating, run the fast-tier command for the file you changed, never the full suite.
 - **Agent roles**: before creating or changing a subagent or agent role file, use the `define-agent-roles` skill: add a role only when it changes what the agent sees, can do, or returns, and define it by its tools, input, Do NOT list and output.
+- **Motion**: use the `animate-ui` skill before adding or changing an animation or transition; nothing animates on a keyboard shortcut or an action repeated all day.
+- **UI polish**: after building or changing a screen, use the `polish-ui` skill for a finishing pass on type, spacing, surfaces, states and copy before showing it.
+- **Accessibility**: use the `make-ui-accessible` skill when building or changing an interactive component or form; every action works by keyboard and every control has a name.
+- **UI edge cases**: before calling a screen done, use the `stress-test-ui` skill: worst-case data, 320 px, a slow load, and zero, one and many items.
+- **UI options**: when the look of a component is undecided or the user has rejected two attempts, use the `compare-ui-variants` skill to show three distinct versions in place instead of guessing again.
+- **Design decisions**: read `DESIGN.md` before building or changing UI; when the user corrects a visual choice, use the `remember-ui-decisions` skill to propose it as a rule with its reason.
+- **UI review**: before merging a change that people see, use the `review-ui` skill on the affected screens; findings need evidence and a location.
 ```
 
 If you skip this, each skill offers once to add its own line the first time
@@ -390,6 +414,74 @@ what it must return; a title or a "senior engineer" line does not. Covers:
 
 See `skills/define-agent-roles/SKILL.md` for the index and `skills/define-agent-roles/rules/` for one file per rule.
 
+### `animate-ui`
+
+Decides whether something should move, then builds the motion. Covers:
+
+- the gate: how often it is seen and what the motion explains; nothing
+  animates on a keyboard shortcut
+- starting values for duration, distance, curve, and origin, used only where
+  the project has none
+- reversing halfway, never blocking input, reduced motion, hover gating, and
+  removing motion without leaving invisible elements
+
+See `skills/animate-ui/SKILL.md` for the index and `skills/animate-ui/rules/` for one file per rule.
+
+### `polish-ui`
+
+A finishing pass on a UI that works but looks rough. Covers:
+
+- marks of generated UI to remove
+- grouping, one primary action, type hierarchy, stable digits
+- one depth strategy, matching corners, one meaning per color
+- the states nobody mocked up, and copy that says what happens
+
+See `skills/polish-ui/SKILL.md` for the index and `skills/polish-ui/rules/` for one file per rule.
+
+### `make-ui-accessible`
+
+Builds and fixes UI so it works by keyboard, screen reader, touch, and zoom,
+tied to WCAG 2.2 AA criteria. Covers native elements, accessible names, focus
+and dialogs, composite widgets, forms, contrast, target size, and live
+regions, with the thresholds in one table.
+
+See `skills/make-ui-accessible/SKILL.md` for the index and `skills/make-ui-accessible/rules/` for one file per rule.
+
+### `stress-test-ui`
+
+Breaks a UI on purpose and reports what visibly broke. Covers:
+
+- realistic worst-case data, and zero, one, many, and missing values
+- container widths, zoom, and wrap versus truncate versus clamp
+- layout shift, slow and failed requests, and fast repeated clicks
+- a table from what you see to its usual cause and fix
+
+See `skills/stress-test-ui/SKILL.md` for the index and `skills/stress-test-ui/rules/` for one file per rule.
+
+### `compare-ui-variants`
+
+Builds three working versions of one piece of UI that differ on a named axis,
+shows them one at a time in the real page, then promotes the chosen one and
+deletes the rest.
+
+See `skills/compare-ui-variants/SKILL.md`.
+
+### `remember-ui-decisions`
+
+Keeps visual decisions and their reasons in `DESIGN.md`, taken from existing
+code and from the user's design corrections, so later sessions match. The
+visual counterpart of `capture-agent-learnings`.
+
+See `skills/remember-ui-decisions/SKILL.md`.
+
+### `review-ui`
+
+Reviews a screen, flow, or UI diff in one pass using the skills above, and
+returns one ranked list with evidence, fixes, and a ship or do-not-ship
+verdict.
+
+See `skills/review-ui/SKILL.md`.
+
 ## Validating changes
 
 `python scripts/validate-skills.py` checks every skill against the
@@ -408,6 +500,16 @@ draw on ideas from the `smart-test` skill in
 skill in [laurigates/claude-plugins](https://github.com/laurigates/claude-plugins),
 the `speed-up-tests` skill by compoodment on ClawHub, and Flavio Copes's
 [How to speed up tests for AI coding agents](https://flaviocopes.com/fast-tests-for-agents).
+
+The UI skills (`animate-ui`, `polish-ui`, `make-ui-accessible`,
+`stress-test-ui`, `compare-ui-variants`, `remember-ui-decisions`,
+`review-ui`) draw on ideas from
+[jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT),
+[emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT),
+[ibelick/ui-skills](https://github.com/ibelick/ui-skills) (MIT),
+[Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design),
+and [transitions.dev](https://transitions.dev/skill). The text and examples
+are our own; no CSS from transitions.dev is included.
 
 ## License
 
